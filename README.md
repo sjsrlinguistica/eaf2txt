@@ -1,4 +1,4 @@
-# EAF2Txt
+# eaf2txt
 *v1.0 released 3 December 2026*
 
 This script converts `.eaf` files from [ELAN](https://archive.mpi.nl/tla/elan) into text transcripts. It also identifies the language of each tier (if >95% confidence), if that matters to you.
