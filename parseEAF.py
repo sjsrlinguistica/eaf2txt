@@ -114,7 +114,7 @@ def parse_eaf(input_path):
                 }
             selected_names = pick_tiers(tiers, file)
             print ("Selected tiers: ", selected_names)
-    # Pull the text from the selected tiers and interlace them into a single transcript
+            # Pull the text from the selected tiers and interlace them into a single transcript
             for tier in tiers:
                 tier_name = tier.attrib.get('TIER_ID', '')
                 if tier_name not in selected_names:
@@ -144,7 +144,7 @@ def parse_eaf(input_path):
 
             timed_sents.sort(key=lambda segment: segment[0])
             transcript = " ".join(text for _, text in timed_sents)
-            transcript_file_name = f"{os.path.splitext(file)[0]}_transcript.txt"
+            transcript_file_name = f"{os.path.splitext(file)[0]}.txt"
             transcript_file_path = os.path.join(path, "output", transcript_file_name)
             with open(transcript_file_path, "w", encoding="utf-8") as f:
                 f.write(transcript)
