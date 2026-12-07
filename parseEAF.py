@@ -44,7 +44,7 @@ def resolve_start_time(annotation_element, time_slots, annotation_elements, visi
     return None
 
 def pick_tiers(tiers, file):
-    print ("Select the tiers you would like to keep for file: " + file)
+    print ("\nSelect the tiers you would like to keep for file: " + file)
     tier_names = [tier.attrib.get('TIER_ID', '') for tier in tiers]
     for number, tier in enumerate(tiers, start=1):
         tier_id = tier.attrib.get('TIER_ID', '')
@@ -148,6 +148,8 @@ def parse_eaf(input_path):
             transcript_file_path = os.path.join(path, "output", transcript_file_name)
             with open(transcript_file_path, "w", encoding="utf-8") as f:
                 f.write(transcript)
+            #delete the original file after processing
+            os.remove(os.path.join(input_path, file))
                 
 if __name__ == "__main__":
     parse_eaf(input_folder)
